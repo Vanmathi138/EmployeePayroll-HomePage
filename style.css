@@ -1,0 +1,35 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.main-header {
+    background-color: white;
+    padding: 25px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.center-box {
+    width: 40%;
+    margin: 80px auto;  
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+
+    display: flex;
+    justify-content: center; 
+}
+
+.box-header {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
