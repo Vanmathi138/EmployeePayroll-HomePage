@@ -89,6 +89,48 @@
                 </div>
             </div>
 
+            <div class="input-group">
+                <label>Start Date</label>
+
+                <div class="date-container">
+                    <select id="day">
+                        <option value="" disabled selected>Day</option>
+                        <script>
+                            for (let d = 1; d <= 31; d++) {
+                                document.write(`<option value="${d}">${d}</option>`);
+                            }
+                        </script>
+                    </select>
+
+                    <select id="month">
+                        <option value="" disabled selected>Month</option>
+                        <option>Jan</option>
+                        <option>Feb</option>
+                        <option>Mar</option>
+                        <option>Apr</option>
+                        <option>May</option>
+                        <option>Jun</option>
+                        <option>Jul</option>
+                        <option>Aug</option>
+                        <option>Sep</option>
+                        <option>Oct</option>
+                        <option>Nov</option>
+                        <option>Dec</option>
+                    </select>
+
+                    <select id="year">
+                        <option value="" disabled selected>Year</option>
+                        <script>
+                            let currentYear = new Date().getFullYear();
+                            for (let y = currentYear; y >= currentYear - 50; y--) {
+                                document.write(`<option value="${y}">${y}</option>`);
+                            }
+                        </script>
+                    </select>
+                </div>
+            </div>
+
+
         </form>
     </div>
 
