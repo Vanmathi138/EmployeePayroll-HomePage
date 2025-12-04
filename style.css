@@ -58,3 +58,26 @@
     border-color: #6a9dfc;
     box-shadow: 0 0 4px rgba(106, 157, 252, 0.5);
 }
+
+.profile-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.profile-container input[type="radio"] {
+    display: none;
+}
+
+.profile-container img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.profile-container input[type="radio"]:checked + img {
+    border-color: #6a9dfc;
+    box-shadow: 0 0 6px rgba(106, 157, 252, 0.7);
+}
