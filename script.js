@@ -1,40 +1,41 @@
 document.querySelector(".submit-btn").addEventListener("click", function (event) {
-    event.preventDefault(); 
+    event.preventDefault();
 
-    let nameInput = document.getElementById("name").value.trim();
-    let namePattern = /^[A-Z][a-zA-Z]{2,}$/;
+    try {
+        let employee = new EmployeePayrollData();
 
-    if (!namePattern.test(nameInput)) {
-        alert("Invalid Name!\n\nName must start with a Capital letter and must have at least 3 characters.");
-        return;
+        employee.name = document.getElementById("name").value;
+
+        let profilePicValue = document.querySelector("input[name='profile']:checked");
+        if (profilePicValue) employee.profilePic = profilePicValue.value;
+
+        let genderValue = document.querySelector("input[name='gender']:checked");
+        if (genderValue) employee.gender = genderValue.value;
+
+        let departmentValues = [];
+        document.querySelectorAll("input[type='checkbox']:checked").forEach(item => {
+            departmentValues.push(item.value);
+        });
+        employee.department = departmentValues;
+
+        employee.salary = document.getElementById("salary").value;
+
+        employee.notes = document.getElementById("notes").value;
+
+        let day = parseInt(document.getElementById("day").value);
+        let month = document.getElementById("month").value;
+        let year = parseInt(document.getElementById("year").value);
+
+        let monthIndex = new Date(Date.parse(month + " 1, 2020")).getMonth();
+
+        let startDate = new Date(year, monthIndex, day);
+        employee.startDate = startDate;
+
+
+        alert("Employee Data Added Successfully!\n\n" + employee.toString());
+        console.log(employee);
+
+    } catch (error) {
+        alert("Error : " + error);
     }
-
-    let day = document.getElementById("day").value;
-    let month = document.getElementById("month").value;
-    let year = document.getElementById("year").value;
-
-    if (!day || !month || !year) {
-        alert("Please select a valid Start Date.");
-        return;
-    }
-
-    let fullDate = new Date(`${month} ${day}, ${year}`);
-    let today = new Date();
-
-    fullDate.setHours(0, 0, 0, 0);
-    today.setHours(0, 0, 0, 0);
-
-    if (fullDate > today) {
-        alert("Start Date cannot be a future date.");
-        return;
-    }
-
-    let diffInDays = (today - fullDate) / (1000 * 60 * 60 * 24);
-
-    if (diffInDays > 30) {
-        alert("Start Date must be within 30 days from today.");
-        return;
-    }
-
-    alert("Form submitted successfully!");
 });
