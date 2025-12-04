@@ -53,6 +53,42 @@
                 </div>
             </div>
 
+            <div class="input-group">
+                <label>Gender</label>
+                <div class="gender-container">
+                    <label>
+                        <input type="radio" name="gender" value="male">
+                        Male
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="female">
+                        Female
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Department</label>
+                <div class="dept-container">
+                    <label><input type="checkbox" value="HR"> HR</label>
+                    <label><input type="checkbox" value="Sales"> Sales</label>
+                    <label><input type="checkbox" value="Finance"> Finance</label>
+                    <label><input type="checkbox" value="Engineer"> Engineer</label>
+                    <label><input type="checkbox" value="Others"> Others</label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="salary">Salary</label>
+
+                <div class="salary-wrapper">
+                    <input type="range" id="salary" min="10000" max="50000" step="1000" value="20000"
+                    oninput="salaryOutput.value = this.value">
+
+                    <output id="salaryOutput">20000</output>
+                </div>
+            </div>
+
         </form>
     </div>
 
